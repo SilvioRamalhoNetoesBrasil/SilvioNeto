@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sílvio Ramalho | Portfólio Profissional</title>
+    
+    <!-- Bibliotecas Externas -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; /* slate-950 */
+            color: #f8fafc; /* slate-50 */
+        }
+        .blue-glow {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+        }
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(30, 58, 138, 0.3);
+        }
+        .section-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .section-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e40af;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navegação -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#inicio" class="text-2xl font-extrabold tracking-tighter text-blue-500">
+                SÍLVIO<span class="text-white">RAMALHO</span>
+            </a>
+            
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors uppercase tracking-widest">Início</a></li>
+                <li><a href="#sobre" class="text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors uppercase tracking-widest">Sobre</a></li>
+                <li><a href="#habilidades" class="text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors uppercase tracking-widest">Habilidades</a></li>
+                <li><a href="#projetos" class="text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors uppercase tracking-widest">Projetos</a></li>
+                <li><a href="#contato" class="text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors uppercase tracking-widest">Contato</a></li>
+            </ul>
+
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-blue-400 p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-blue-900/30 px-6 py-4 space-y-4">
+            <a href="#inicio" class="block text-slate-300 hover:text-blue-400">Início</a>
+            <a href="#sobre" class="block text-slate-300 hover:text-blue-400">Sobre</a>
+            <a href="#habilidades" class="block text-slate-300 hover:text-blue-400">Habilidades</a>
+            <a href="#projetos" class="block text-slate-300 hover:text-blue-400">Projetos</a>
+            <a href="#contato" class="block text-slate-300 hover:text-blue-400">Contato</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+        <div class="absolute top-0 right-0 -z-10 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute bottom-0 left-0 -z-10 w-[300px] h-[300px] bg-indigo-600/10 rounded-full blur-3xl opacity-30"></div>
+
+        <div class="container mx-auto px-6 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="md:w-3/5 space-y-6">
+                <h2 class="text-blue-500 font-semibold tracking-widest uppercase text-sm">Bem-vindo ao meu mundo</h2>
+                <h1 class="text-5xl md:text-7xl font-black leading-tight">
+                    Olá, eu sou <br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">
+                        Sílvio Ramalho
+                    </span>
+                </h1>
+                <p class="text-lg text-slate-400 max-w-2xl leading-relaxed">
+                    Desenvolvedor apaixonado por tecnologia e inovação. Focado em criar soluções digitais que transformam ideias em realidade com design elegante e performance excepcional.
+                </p>
+                
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
+                    <a href="#contato" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all transform hover:scale-105 blue-glow">
+                        Fale Comigo
+                    </a>
+                    <a href="#projetos" class="px-8 py-4 bg-transparent border border-blue-900/50 hover:border-blue-500 text-slate-300 hover:text-white font-bold rounded-lg transition-all">
+                        Ver Projetos
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:w-2/5 flex justify-center">
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-slate-900/50">
+                        <img src="https://picsum.photos/seed/silvio/800/800" alt="Sílvio Ramalho Neto da Silva" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section id="sobre" class="py-24 bg-slate-900/30">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto space-y-12">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Sobre Mim</h2>
+                    <div class="h-1 w-20 bg-blue-600 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6 text-slate-400 leading-relaxed">
+                        <p>Eu sou Sílvio Ramalho Neto da Silva, um entusiasta de tecnologia residente no Brasil. Minha jornada no mundo digital começou com a curiosidade de entender como as coisas funcionam sob o capô.</p>
+                        <p>Hoje, busco constantemente aprimorar minhas habilidades e enfrentar novos desafios. Acredito que a tecnologia é a ferramenta mais poderosa para gerar impacto positivo.</p>
+                        <ul class="grid grid-cols-2 gap-4 text-sm font-medium text-slate-300">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-500"></i> Focado</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-500"></i> Evolução</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-500"></i> Moderno</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-500"></i> Limpo</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-950 p-6 rounded-xl border border-blue-900/20 text-center">
+                            <span class="block text-3xl font-bold text-blue-500">10+</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-widest">Projetos</span>
+                        </div>
+                        <div class="bg-slate-950 p-6 rounded-xl border border-blue-900/20 text-center">
+                            <span class="block text-3xl font-bold text-blue-500">100%</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-widest">Foco</span>
+                        </div>
+                        <div class="col-span-2 bg-gradient-to-br from-blue-900/40 to-slate-950 p-6 rounded-xl border border-blue-900/20 flex items-center justify-center gap-4">
+                            <i class="fa-solid fa-graduation-cap text-2xl text-blue-400"></i>
+                            <div>
+                                <span class="block font-bold">Autodidata</span>
+                                <span class="text-sm text-slate-400">Aprendizado Contínuo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades Section -->
+    <section id="habilidades" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Minhas Habilidades</h2>
+                <div class="h-1 w-20 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skill Card 1 -->
+                <div class="p-8 bg-slate-900/30 border border-blue-900/20 rounded-2xl hover:border-blue-500/50 transition-all hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-blue-600/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
+                        <i class="fa-solid fa-code text-2xl text-blue-500 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Frontend</h3>
+                    <p class="text-slate-400 text-sm">Criação de interfaces ricas e responsivas usando as tecnologias mais recentes.</p>
+                </div>
+                <!-- Skill Card 2 -->
+                <div class="p-8 bg-slate-900/30 border border-blue-900/20 rounded-2xl hover:border-blue-500/50 transition-all hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-blue-600/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl text-blue-500 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">UI/UX Design</h3>
+                    <p class="text-slate-400 text-sm">Foco na experiência do usuário e em designs que saltam aos olhos.</p>
+                </div>
+                <!-- Skill Card 3 -->
+                <div class="p-8 bg-slate-900/30 border border-blue-900/20 rounded-2xl hover:border-blue-500/50 transition-all hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-blue-600/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
+                        <i class="fa-solid fa-bolt text-2xl text-blue-500 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Performance</h3>
+                    <p class="text-slate-400 text-sm">Sites rápidos que garantem a melhor retenção de usuários e conversão.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos Section -->
+    <section id="projetos" class="py-24 bg-slate-900/30">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Projetos em Destaque</h2>
+                    <div class="h-1 w-20 bg-blue-600 rounded-full"></div>
+                </div>
+                <button class="px-6 py-2 border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white rounded-lg transition-all text-sm font-bold uppercase tracking-widest">Ver Tudo</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group relative overflow-hidden rounded-2xl bg-slate-950 border border-blue-900/20 h-64">
+                    <img src="https://picsum.photos/seed/p1/600/400" alt="Projeto" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-blue-400 text-xs font-bold uppercase mb-2">Web Design</span>
+                        <h3 class="text-xl font-bold text-white">Site Institucional</h3>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden rounded-2xl bg-slate-950 border border-blue-900/20 h-64">
+                    <img src="https://picsum.photos/seed/p2/600/400" alt="Projeto" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-blue-400 text-xs font-bold uppercase mb-2">Frontend</span>
+                        <h3 class="text-xl font-bold text-white">Dashboard Admin</h3>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="group relative overflow-hidden rounded-2xl bg-slate-950 border border-blue-900/20 h-64">
+                    <img src="https://picsum.photos/seed/p3/600/400" alt="Projeto" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-blue-400 text-xs font-bold uppercase mb-2">Fullstack</span>
+                        <h3 class="text-xl font-bold text-white">E-commerce App</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="bg-gradient-to-br from-blue-950 to-slate-900 rounded-3xl p-8 md:p-16 border border-blue-500/20 flex flex-col md:flex-row items-center gap-12 shadow-2xl">
+                    <div class="md:w-1/2 space-y-6">
+                        <h2 class="text-4xl md:text-5xl font-black">Vamos Conversar?</h2>
+                        <p class="text-slate-400 text-lg">Estou sempre aberto a novas oportunidades e colaborações. Entre em contato agora!</p>
+                        
+                        <div class="space-y-4 pt-4">
+                            <a href="mailto:silvioneto36762@gmail.com" class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 bg-blue-600/10 rounded-full flex items-center justify-center group-hover:bg-blue-600 transition-all">
+                                    <i class="fa-solid fa-envelope text-blue-500 group-hover:text-white"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-500 uppercase font-bold">E-mail</span>
+                                    <span class="text-slate-200 group-hover:text-blue-400 transition-colors">silvioneto36762@gmail.com</span>
+                                </div>
+                            </a>
+
+                            <a href="https://wa.me/5528999632513" target="_blank" class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 bg-green-600/10 rounded-full flex items-center justify-center group-hover:bg-green-600 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-green-500 group-hover:text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-500 uppercase font-bold">WhatsApp</span>
+                                    <span class="text-slate-200 group-hover:text-green-400 transition-colors">+55 (28) 99963-2513</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="md:w-1/2 w-full">
+                        <form class="bg-slate-950/50 p-8 rounded-2xl border border-blue-900/30 space-y-4" onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso!');">
+                            <input type="text" placeholder="Seu Nome" class="w-full bg-slate-900 border border-blue-900/30 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-blue-500 transition-all text-white">
+                            <input type="email" placeholder="Seu E-mail" class="w-full bg-slate-900 border border-blue-900/30 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-blue-500 transition-all text-white">
+                            <textarea placeholder="Sua Mensagem" rows="4" class="w-full bg-slate-900 border border-blue-900/30 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-blue-500 transition-all resize-none text-white"></textarea>
+                            <button class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all transform hover:scale-[1.02] shadow-lg shadow-blue-900/20">Enviar Agora</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-950 border-t border-blue-900/20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h2 class="text-2xl font-extrabold tracking-tighter text-blue-500">SÍLVIO<span class="text-white">RAMALHO</span></h2>
+                <p class="text-slate-500 text-sm">Construindo o futuro, um pixel de cada vez.</p>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-blue-900/30 flex items-center justify-center text-slate-400 hover:text-blue-500 transition-all"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-blue-900/30 flex items-center justify-center text-slate-400 hover:text-blue-500 transition-all"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-blue-900/30 flex items-center justify-center text-slate-400 hover:text-blue-500 transition-all"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <div class="text-slate-500 text-xs uppercase tracking-widest text-center md:text-right">
+                © <span id="year"></span> Sílvio Ramalho Neto da Silva.<br>Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Ano atual no footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Controle da Navbar ao rolar a página
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Menu Mobile Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Efeito simples de entrada (Reveal on scroll)
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('section-fade-in');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
